@@ -1,0 +1,67 @@
+{
+  "timestamp": "2026-07-29T08:25:28.280499",
+  "backend": {
+    "status": "ok",
+    "version": "0.1.0",
+    "profile": "development",
+    "gpu_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "gpu_memory_total_mb": 4095,
+    "gpu_memory_used_mb": 3411,
+    "loaded_datasets": [
+      "deepfashion2",
+      "fashioniq",
+      "polyvore"
+    ],
+    "cache_stats": {
+      "size": 33,
+      "max_size": 512,
+      "ttl_seconds": 300,
+      "hits": 35,
+      "misses": 33,
+      "hit_rate": 0.515
+    }
+  },
+  "results": [
+    {
+      "operation": "text_search",
+      "samples": 30,
+      "mean_ms": 23.1,
+      "median_ms": 1.8,
+      "p95_ms": 58.4,
+      "p99_ms": 77.8,
+      "min_ms": 0.7,
+      "max_ms": 77.8,
+      "throughput_qps": 43.4
+    },
+    {
+      "operation": "recommend",
+      "samples": 20,
+      "mean_ms": 34.2,
+      "median_ms": 49.2,
+      "p95_ms": 80.0,
+      "p99_ms": 80.0,
+      "min_ms": 1.0,
+      "max_ms": 80.0,
+      "throughput_qps": 29.2
+    },
+    {
+      "operation": "throughput",
+      "total_requests": 50,
+      "total_time_sec": 0.086,
+      "throughput_qps": 581.5,
+      "mean_ms": 0.0
+    },
+    {
+      "operation": "health_check",
+      "samples": 20,
+      "mean_ms": 26.0,
+      "median_ms": 20.2,
+      "p95_ms": 63.1,
+      "p99_ms": 63.1,
+      "min_ms": 1.1,
+      "max_ms": 63.1,
+      "throughput_qps": 38.4
+    }
+  ]
+}

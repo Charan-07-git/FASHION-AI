@@ -1,0 +1,80 @@
+# Virtual environment
+venv/
+.env
+
+# Node / frontend dependencies & build artifacts
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.vite/
+npm-debug.log*
+
+# Runtime data & uploads
+data/*.json
+data/uploads/
+backend/data/uploads/
+
+# Stray nested scaffold (superseded by ./backend)
+fashion-ai-project/
+
+# Dataset downloads & annotations (see datasets/DOWNLOAD_GUIDE.md to re-download)
+datasets/*
+!datasets/DOWNLOAD_GUIDE.md
+
+# Tool caches / reports
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Dataset images (too large for git)
+datasets/DeepFashion2/train/
+datasets/DeepFashion2/validation.zip
+datasets/DeepFashion2/train.zip
+datasets/DeepFashion2/wget-log*
+datasets/FashionIQ/images/
+datasets/FashionIQ/fashionIQ_dataset.rar
+datasets/Polyvore/images/
+
+# Preprocessed data & metadata
+datasets/*/preprocessed/
+data/deepfashion2_metadata.json
+data/deepfashion2_matching_pairs_fixed.json
+
+# Models and embeddings
+models/
+embeddings/
+checkpoints/
+
+# Logs
+logs/
+
+# Outputs
+outputs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp / debug scripts
+scripts/inspect_dataset.py
+scripts/check_zip.py
+scripts/verify_zip.py
+_test_clip.py

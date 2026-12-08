@@ -1,0 +1,92 @@
+# Fashion AI Project — Central Configuration
+# All paths are relative to project root unless absolute.
+
+project:
+  name: "fashion-ai-cross-modal-retrieval"
+  version: "0.1.0"
+
+# ── Paths ──────────────────────────────────────────────────────────────────
+paths:
+  project_root: "."
+  data_root: "datasets"
+  output_root: "outputs"
+  embedding_root: "embeddings"
+  index_root: "embeddings/faiss"
+  checkpoint_root: "checkpoints"
+  log_root: "logs"
+
+# ── Datasets ───────────────────────────────────────────────────────────────
+datasets:
+  deepfashion2:
+    root: "datasets/DeepFashion2"
+    train_images: "datasets/DeepFashion2/train/image"
+    train_annotations: "datasets/DeepFashion2/train/annos"
+    matching_pairs: "datasets/DeepFashion2/matching_pairs.json"
+    validation_zip: "datasets/DeepFashion2/validation.zip"
+    metadata_output: "data/deepfashion2_metadata.json"
+
+  fashioniq:
+    root: "datasets/FashionIQ"
+    archive: "datasets/FashionIQ/fashionIQ_dataset.rar"
+    metadata_output: "data/fashioniq_metadata.json"
+
+  polyvore:
+    root: "datasets/Polyvore"
+    annotations_archive: "datasets/Polyvore/polyvore.tar.gz"
+
+# ── DeepFashion2 Category Map ──────────────────────────────────────────────
+deepfashion2_categories:
+  1: "short sleeve top"
+  2: "long sleeve top"
+  3: "short sleeve outwear"
+  4: "long sleeve outwear"
+  5: "vest"
+  6: "sling"
+  7: "shorts"
+  8: "trousers"
+  9: "skirt"
+  10: "short sleeve dress"
+  11: "long sleeve dress"
+  12: "vest dress"
+  13: "sling dress"
+
+# ── Category Groups ────────────────────────────────────────────────────────
+category_groups:
+  top: [1, 2, 5, 6]
+  outerwear: [3, 4]
+  bottom: [7, 8, 9]
+  dress: [10, 11, 12, 13]
+
+# ── Model ──────────────────────────────────────────────────────────────────
+model:
+  clip_model: "ViT-B-32"
+  clip_pretrained: "laion2b_s34b_b79k"
+  image_size: 224
+  embedding_dim: 512
+  max_text_length: 77
+  use_fp16: true
+
+# ── Embedding Generation ───────────────────────────────────────────────────
+embedding:
+  batch_size: 64
+  num_workers: 4
+  checkpoint_every: 5000
+  resume_from_checkpoint: null
+  max_samples: null   # null = process all
+
+# ── FAISS Index ────────────────────────────────────────────────────────────
+faiss:
+  index_type: "Flat"
+  nprobe: 10
+  use_gpu: false
+
+# ── Search ─────────────────────────────────────────────────────────────────
+search:
+  top_k: 20
+  score_threshold: 0.0
+
+# ── Device ─────────────────────────────────────────────────────────────────
+device:
+  auto_detect: true
+  preferred: "cuda"
+  fallback: "cpu"
